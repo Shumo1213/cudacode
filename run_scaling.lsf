@@ -1,0 +1,24 @@
+#BSUB -q short
+#BSUB -J mpi_cuda_scaling
+#BSUB -n 4
+#BSUB -W 00:20
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=4:mode=exclusive_process"
+#BSUB -o out/scaling_results.out
+#BSUB -e out/scaling_results.err
+
+cd ~/cuda
+source /polusfs/setenv/setup.OpenMPI
+
+# 固定一个较大的网格，这样能体现 GPU 加速效果
+M=2400
+N=2400
+
+echo "===== Running with 1 GPU ====="
+mpirun -np 1 ./poisson_mpi_cuda ${M} ${N}
+
+echo "===== Running with 2 GPUs ====="
+mpirun -np 2 ./poisson_mpi_cuda ${M} ${N}
+
+echo "===== Running with 4 GPUs ====="
+mpirun -np 4 ./poisson_mpi_cuda ${M} ${N}

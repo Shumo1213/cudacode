@@ -1,0 +1,41 @@
+#BSUB -q short
+#BSUB -J mpi_cuda_full_test
+#BSUB -n 4
+#BSUB -W 00:25
+#BSUB -R "span[ptile=2]" 
+#BSUB -gpu "num=2:mode=exclusive_process"
+#BSUB -o out/full_experiment.out
+#BSUB -e out/full_experiment.err
+
+cd ~/cuda
+source /polusfs/setenv/setup.OpenMPI
+
+# 编译代码 (确保是最新的)
+make clean
+make
+
+echo "=========================================="
+echo "Start Experiment 1: Small Grid (400 x 600)"
+echo "Required by PDF Table"
+echo "=========================================="
+mpirun -np 1 ./poisson_mpi_cuda 400 600
+mpirun -np 2 ./poisson_mpi_cuda 400 600
+mpirun -np 4 ./poisson_mpi_cuda 400 600
+
+echo "=========================================="
+echo "Start Experiment 2: Medium Grid (800 x 1200)"
+echo "Required by PDF Table"
+echo "=========================================="
+mpirun -np 1 ./poisson_mpi_cuda 800 1200
+mpirun -np 2 ./poisson_mpi_cuda 800 1200
+mpirun -np 4 ./poisson_mpi_cuda 800 1200
+
+echo "=========================================="
+echo "Start Experiment 3: Large Grid (2400 x 2400)"
+echo "Optional but HIGHLY RECOMMENDED for showing GPU speedup"
+echo "=========================================="
+mpirun -np 1 ./poisson_mpi_cuda 2400 2400
+mpirun -np 2 ./poisson_mpi_cuda 2400 2400
+mpirun -np 4 ./poisson_mpi_cuda 2400 2400
+
+echo "All tests finished."

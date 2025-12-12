@@ -1,0 +1,21 @@
+#BSUB -J poisson_gpu
+#BSUB -n 4
+#BSUB -W 00:20                # 稍微增加一点时间
+#BSUB -o result.%J.out
+#BSUB -e error.%J.err
+#BSUB -R "span[ptile=1]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+
+# 加载环境
+module load SpectrumMPI/10.1.0
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+
+echo "=== Test Case 1: 400 x 600 (For Table) ==="
+mpirun -np 4 ./poisson_mpi_cuda 400 600
+
+echo "=== Test Case 2: 800 x 1200 (For Table) ==="
+mpirun -np 4 ./poisson_mpi_cuda 800 1200
+
+echo "=== Test Case 3: 2400 x 2400 (For Performance Proof) ==="
+mpirun -np 4 ./poisson_mpi_cuda 2400 2400
