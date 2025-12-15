@@ -1,0 +1,8 @@
+#BSUB -J mpi_large
+#BSUB -n 20
+#BSUB -o mpi_large.%J.out
+#BSUB -e mpi_large.%J.err
+#BSUB -R "span[ptile=20]"
+
+module load SpectrumMPI
+mpiexec ./mpi_solver 3000 3000

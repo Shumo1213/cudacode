@@ -1,0 +1,5 @@
+Iter 0 Res: 93.9713
+Iter 100 Res: 496.884
+Iter 200 Res: 604.974
+[mpiexec@DESKTOP-97KL2UT] Sending Ctrl-C to processes as requested
+[mpiexec@DESKTOP-97KL2UT] Press Ctrl-C again to force abort
